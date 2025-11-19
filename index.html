@@ -1,0 +1,3468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>SKY LOGIC AI BUILDER - عرض مطور للفكرة الكاملة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="منصة ذكاء اصطناعي لبناء مواقع، تطبيقات، ألعاب، فيديوهات ولوحات تحكم حسب الميزانية وبأسلوب تفاعلي يشبه الألعاب.">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-soft: #0b1120;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --accent-soft: rgba(56,189,248,0.09);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148, 163, 184, 0.4);
+      --danger: #fb7185;
+      --success: #22c55e;
+      --gradient: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      --accent-glow: 0 0 25px rgba(56,189,248,0.5);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+    body {
+      background:
+        radial-gradient(circle at top, #0b1120 0, #020617 40%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(15,23,42,0.98), rgba(15,23,42,0.9), transparent);
+      border-bottom: 1px solid rgba(148,163,184,0.3);
+      transition: all 0.3s ease;
+    }
+    header.scrolled {
+      background: rgba(15,23,42,0.98);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0, #e0f2fe 0, #38bdf8 45%, #0369a1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #020617;
+      box-shadow: 0 0 0 1px rgba(148,163,184,0.5), 0 14px 40px rgba(8,47,73,1);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .brand-text span:first-child {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    .brand-text span:last-child {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.85rem;
+    }
+    .nav-links a {
+      position: relative;
+      color: var(--muted);
+      padding-bottom: 0.18rem;
+      transition: 0.2s ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(to left, var(--accent), var(--accent-strong));
+      transition: width 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: #e5f0ff;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .btn {
+      border-radius: 999px;
+      padding: 0.45rem 1.2rem;
+      font-size: 0.85rem;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-outline {
+      border-color: rgba(148,163,184,0.8);
+      background: rgba(15,23,42,0.9);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(15,23,42,1);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #020617;
+      font-weight: 600;
+      box-shadow: 0 14px 35px rgba(8,47,73,0.9);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 18px 45px rgba(8,47,73,1);
+    }
+    .nav-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .nav-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .nav-toggle span {
+      width: 14px;
+      height: 2px;
+      background: #e5e7eb;
+      display: block;
+      position: relative;
+    }
+    .nav-toggle span::before,
+    .nav-toggle span::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      width: 14px;
+      height: 2px;
+      background: #e5e7eb;
+    }
+    .nav-toggle span::before { top: -4px; }
+    .nav-toggle span::after { top: 4px; }
+    .nav-mobile {
+      display: none;
+    }
+    @media (max-width: 880px) {
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+      .nav-toggle {
+        display: inline-flex;
+      }
+      .nav-mobile {
+        display: block;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-5px);
+        transition: all 0.2s ease;
+      }
+      .nav-mobile.open {
+        max-height: 260px;
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .nav-mobile-inner {
+        padding: 0.6rem 0 0.9rem;
+        border-top: 1px solid rgba(148,163,184,0.3);
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .nav-mobile-inner a {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .nav-mobile-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.3rem;
+      }
+    }
+    main {
+      padding-bottom: 2.5rem;
+    }
+    .hero {
+      padding: 3rem 0 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 70% 20%, rgba(56,189,248,0.1), transparent 50%);
+      z-index: -1;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr);
+      gap: 2.3rem;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero {
+        padding-top: 2.4rem;
+      }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(148,163,184,0.4);
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+      animation: fadeIn 1s ease;
+    }
+    .hero-label .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 10px rgba(34,197,94,0.9);
+      animation: blink 2s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-title {
+      font-size: clamp(2rem, 3vw + 1.4rem, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+      animation: fadeIn 1s ease 0.2s both;
+    }
+    .hero-title span {
+      background: linear-gradient(to left, #e0f2fe, #38bdf8, #0ea5e9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+      animation: fadeIn 1s ease 0.4s both;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.1rem;
+      animation: fadeIn 1s ease 0.6s both;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      animation: fadeIn 1s ease 0.8s both;
+    }
+    .hero-meta-item span:first-child {
+      display: block;
+      color: #e5e7eb;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .hero-card {
+      background:
+        radial-gradient(circle at top, rgba(56,189,248,0.24), transparent 60%),
+        linear-gradient(135deg, rgba(15,23,42,0.98), rgba(15,23,42,1));
+      border-radius: 1.6rem;
+      border: 1px solid var(--border);
+      padding: 1.15rem 1.1rem 1.2rem;
+      box-shadow: 0 22px 55px rgba(15,23,42,1);
+      position: relative;
+      overflow: hidden;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      font-size: 0.78rem;
+    }
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.23rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: rgba(15,23,42,0.95);
+      color: var(--accent);
+    }
+    .hero-chip .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .hero-window {
+      margin-top: 0.5rem;
+      border-radius: 1.1rem;
+      border: 1px solid rgba(51,65,85,0.9);
+      overflow: hidden;
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.16), transparent 60%), rgba(15,23,42,1);
+    }
+    .hero-window-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 0.7rem;
+      background: rgba(15,23,42,0.97);
+      border-bottom: 1px solid rgba(51,65,85,0.9);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .hero-dots {
+      display: flex;
+      gap: 0.2rem;
+    }
+    .hero-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #4b5563;
+    }
+    .hero-simulation {
+      padding: 0.8rem 0.9rem 0.9rem;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+    .hero-sim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+      gap: 0.7rem;
+    }
+    .hero-sim-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.05rem;
+    }
+    .hero-slider {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(30,64,175,0.85);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-slider-fill {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 65%;
+      background: linear-gradient(to left, var(--accent), var(--accent-strong));
+    }
+    .hero-badge-bottom {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      padding: 0.5rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.96);
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+    .hero-badge-bottom span.label {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    section {
+      padding: 2.5rem 0 2.2rem;
+    }
+    section h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+    section .section-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      max-width: 720px;
+      line-height: 1.9;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 1.1rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 1.1rem;
+    }
+    @media (max-width: 900px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .grid-2 {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      section {
+        padding: 2.2rem 0 2rem;
+      }
+      .grid-3 {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+    .card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,1));
+      border-radius: 1.05rem;
+      border: 1px solid rgba(55,65,81,0.95);
+      padding: 1rem 0.95rem 0.9rem;
+      font-size: 0.83rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(15,23,42,0.98);
+      transition: all 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 60px rgba(8,47,73,0.8);
+      border-color: rgba(56,189,248,0.6);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.16), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+    .card-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 0.8rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56,189,248,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      margin-bottom: 0.55rem;
+    }
+    .card-title {
+      font-size: 0.93rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .card-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      border: 1px solid rgba(148,163,184,0.7);
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+    .tag span {
+      font-size: 0.7rem;
+    }
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .feature-list {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+    .feature-list li {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.25rem;
+    }
+    .feature-list li::before {
+      content: "•";
+      color: var(--accent);
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .section-header h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-header h2::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      right: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to left, var(--accent), var(--accent-strong));
+      border-radius: 999px;
+    }
+    .section-tagline {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+    @media (max-width: 900px) {
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .grid-4 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .feature-card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,1));
+      border-radius: 1.05rem;
+      border: 1px solid rgba(55,65,81,0.95);
+      padding: 1.2rem 1rem;
+      font-size: 0.83rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 18px 50px rgba(15,23,42,0.98);
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 60px rgba(8,47,73,0.8);
+      border-color: rgba(56,189,248,0.6);
+    }
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.16), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+    .feature-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 0.9rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56,189,248,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 0.7rem;
+    }
+    .feature-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+    .feature-card-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .feature-list-advanced {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    .feature-list-advanced li {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.3rem;
+      padding-right: 0.5rem;
+    }
+    .feature-list-advanced li::before {
+      content: "▸";
+      color: var(--accent);
+      font-size: 0.9rem;
+      line-height: 1.2;
+    }
+    .advanced-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: rgba(15,23,42,0.95);
+      color: var(--accent);
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+    .advanced-tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .timeline-section {
+      position: relative;
+      padding: 2rem 0;
+    }
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      right: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-strong));
+      transform: translateX(50%);
+    }
+    .timeline-item {
+      display: flex;
+      justify-content: flex-end;
+      padding-left: 30px;
+      position: relative;
+      margin: 20px 0;
+      width: 50%;
+    }
+    .timeline-item:nth-child(even) {
+      align-self: flex-end;
+      justify-content: flex-start;
+      padding-left: 0;
+      padding-right: 30px;
+      margin-right: 50%;
+    }
+    .timeline-content {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,1));
+      border-radius: 0.8rem;
+      border: 1px solid rgba(55,65,81,0.95);
+      padding: 1rem;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.98);
+      width: 100%;
+    }
+    .timeline-content h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+      color: var(--accent);
+    }
+    .timeline-content p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .timeline-item::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      right: -6px;
+      background-color: var(--accent);
+      border: 2px solid var(--bg-soft);
+      top: 15px;
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .timeline-item:nth-child(even)::after {
+      right: auto;
+      left: -6px;
+    }
+    @media (max-width: 900px) {
+      .timeline::before {
+        right: 31px;
+      }
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      .timeline-item:nth-child(even) {
+        margin-right: 0;
+        padding-right: 70px;
+        padding-left: 25px;
+      }
+      .timeline-item::after {
+        right: auto;
+        left: 25px;
+      }
+      .timeline-item:nth-child(even)::after {
+        left: auto;
+        right: 25px;
+      }
+    }
+    .highlight-section {
+      background: 
+        radial-gradient(circle at 30% 20%, rgba(56,189,248,0.12), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(56,189,248,0.08), transparent 40%),
+        linear-gradient(to bottom, rgba(15,23,42,0.95), rgba(15,23,42,1));
+      border-radius: 1.5rem;
+      border: 1px solid rgba(56,189,248,0.3);
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 25px 60px rgba(8,47,73,0.5);
+    }
+    .highlight-section-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      text-align: center;
+      background: linear-gradient(to left, #e0f2fe, #38bdf8, #0ea5e9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .highlight-section-text {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.8;
+    }
+    .stats-section {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+    .stat-box {
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(to left, #e0f2fe, #38bdf8, #0ea5e9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+    .stat-description {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    @media (max-width: 900px) {
+      .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .stats-section {
+        grid-template-columns: 1fr;
+      }
+    }
+    .interactive-demo {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,1));
+      border-radius: 1.2rem;
+      border: 1px solid rgba(56,189,248,0.4);
+      padding: 2rem;
+      margin: 2rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+    .demo-button {
+      padding: 0.7rem 1.5rem;
+      background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(148,163,184,0.3);
+      border-radius: 0.8rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .demo-button:hover, .demo-button.active {
+      background: var(--gradient);
+      color: #020617;
+      border-color: var(--accent);
+    }
+    .demo-output {
+      background: rgba(15,23,42,0.9);
+      border-radius: 0.8rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148,163,184,0.3);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .output-placeholder {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.1), rgba(56,189,248,0.05));
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: all 0.5s ease;
+    }
+    .output-placeholder.active {
+      background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(56,189,248,0.1));
+      color: var(--accent);
+      box-shadow: 0 10px 30px rgba(8,47,73,0.3);
+    }
+    .ai-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      animation: pulse 2s infinite;
+    }
+    .demo-dashboard {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,1));
+      border-radius: 1.2rem;
+      border: 1px solid rgba(56,189,248,0.4);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(148,163,184,0.3);
+    }
+    .demo-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .demo-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: rgba(15,23,42,0.8);
+      border-radius: 0.8rem;
+      padding: 1rem;
+      text-align: center;
+      border: 1px solid rgba(148,163,184,0.2);
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .demo-preview {
+      background: rgba(15,23,42,0.9);
+      border-radius: 0.8rem;
+      padding: 1rem;
+      border: 1px solid rgba(148,163,184,0.3);
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .demo-preview-placeholder {
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.1), rgba(56,189,248,0.05));
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .tech-stack {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .tech-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .tech-icon {
+      width: 60px;
+      height: 60px;
+      background: rgba(15,23,42,0.8);
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      border: 1px solid rgba(148,163,184,0.3);
+      transition: all 0.3s ease;
+    }
+    .tech-icon:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px rgba(8,47,73,0.5);
+    }
+    .tech-name {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .pricing-table {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .pricing-card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,1));
+      border-radius: 1.2rem;
+      border: 1px solid rgba(55,65,81,0.95);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card.popular {
+      border-color: var(--accent);
+      transform: scale(1.05);
+      box-shadow: 0 20px 40px rgba(8,47,73,0.5);
+    }
+    .pricing-card.popular::before {
+      content: "الأكثر شيوعاً";
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--gradient);
+      color: #020617;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.3rem 1rem;
+      border-radius: 0 0 0 1rem;
+    }
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--accent);
+      box-shadow: 0 25px 50px rgba(8,47,73,0.5);
+    }
+    .pricing-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    .pricing-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(to left, #e0f2fe, #38bdf8, #0ea5e9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .pricing-period {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .pricing-features {
+      list-style: none;
+      margin: 1.5rem 0;
+      text-align: right;
+    }
+    .pricing-features li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(148,163,184,0.2);
+      font-size: 0.9rem;
+    }
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+    .pricing-features li i {
+      margin-left: 0.5rem;
+    }
+    .pricing-features li .fa-check {
+      color: var(--success);
+    }
+    .pricing-features li .fa-times {
+      color: var(--danger);
+    }
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .testimonial-card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,1));
+      border-radius: 1.2rem;
+      border: 1px solid rgba(55,65,81,0.95);
+      padding: 1.5rem;
+      position: relative;
+    }
+    .testimonial-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      color: var(--muted);
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #020617;
+    }
+    .author-info h4 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+    .author-info p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    @media (max-width: 900px) {
+      .pricing-table {
+        grid-template-columns: 1fr;
+      }
+      .pricing-card.popular {
+        transform: scale(1);
+      }
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+    }
+    footer {
+      border-top: 1px solid rgba(30,64,175,0.8);
+      padding: 1.1rem 0 1.4rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    #backToTop {
+      position: fixed;
+      left: 1.2rem;
+      bottom: 1.5rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+    #backToTop.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Enhanced Styles */
+    .new-feature-card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,1));
+      border-radius: 1.05rem;
+      border: 1px solid rgba(55,65,81,0.95);
+      padding: 1.2rem 1rem;
+      font-size: 0.83rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 18px 50px rgba(15,23,42,0.98);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    .new-feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 60px rgba(8,47,73,0.8);
+      border-color: rgba(56,189,248,0.6);
+    }
+    .new-feature-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.16), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+    .new-feature-card:hover::before {
+      opacity: 1;
+    }
+    .new-feature-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 0.9rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56,189,248,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 0.7rem;
+    }
+    .new-feature-card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+    .new-feature-card-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      margin: 3rem auto;
+      width: 80%;
+    }
+
+    .ai-idea-card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,1));
+      border-radius: 1.05rem;
+      border: 1px solid rgba(55,65,81,0.95);
+      padding: 1rem;
+      font-size: 0.83rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 18px 50px rgba(15,23,42,0.98);
+    }
+    .ai-idea-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 60px rgba(8,47,73,0.8);
+      border-color: rgba(56,189,248,0.6);
+    }
+    .ai-idea-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .ai-idea-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* تحسينات إضافية */
+    .progress-ring {
+      position: relative;
+      width: 120px;
+      height: 120px;
+    }
+    .progress-ring-circle {
+      transform: rotate(-90deg);
+    }
+    .progress-ring-bg {
+      fill: none;
+      stroke: rgba(148,163,184,0.2);
+      stroke-width: 6;
+    }
+    .progress-ring-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 6;
+      stroke-dasharray: 283;
+      stroke-dashoffset: 70;
+      transition: stroke-dashoffset 1s ease;
+    }
+    .progress-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .floating-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .floating-element {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: rgba(56,189,248,0.3);
+      border-radius: 50%;
+      animation: floatElement 15s infinite linear;
+    }
+    @keyframes floatElement {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-1000px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+    .floating-shapes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .floating-shape {
+      position: absolute;
+      background: rgba(56,189,248,0.1);
+      border-radius: 50%;
+      animation: floatShape 20s infinite linear;
+    }
+    .shape-1 {
+      width: 100px;
+      height: 100px;
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+    .shape-2 {
+      width: 150px;
+      height: 150px;
+      top: 60%;
+      left: 80%;
+      animation-delay: 5s;
+    }
+    .shape-3 {
+      width: 80px;
+      height: 80px;
+      top: 80%;
+      left: 20%;
+      animation-delay: 10s;
+    }
+    @keyframes floatShape {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+      33% {
+        transform: translate(30px, -50px) rotate(120deg);
+      }
+      66% {
+        transform: translate(-20px, 20px) rotate(240deg);
+      }
+      100% {
+        transform: translate(0, 0) rotate(360deg);
+      }
+    }
+    .particles-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    .particle {
+      position: absolute;
+      background: rgba(56,189,248,0.3);
+      border-radius: 50%;
+      animation: particleFloat 20s infinite linear;
+    }
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-1000px) translateX(100px);
+        opacity: 0;
+      }
+    }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      background: rgba(15,23,42,0.8);
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(148,163,184,0.2);
+    }
+    .comparison-table th {
+      background: rgba(56,189,248,0.1);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+    .feature-check {
+      color: var(--success);
+    }
+    .feature-cross {
+      color: var(--danger);
+    }
+    .api-demo {
+      background: rgba(15,23,42,0.9);
+      border-radius: 0.8rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148,163,184,0.3);
+      margin: 2rem 0;
+      overflow: hidden;
+    }
+    .api-demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .api-demo-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .api-demo-code {
+      background: rgba(15,23,42,0.8);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--text);
+      overflow-x: auto;
+      border: 1px solid rgba(148,163,184,0.2);
+    }
+    .api-demo-response {
+      background: rgba(15,23,42,0.8);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--success);
+      overflow-x: auto;
+      border: 1px solid rgba(148,163,184,0.2);
+      margin-top: 1rem;
+    }
+    .code-keyword {
+      color: #ff79c6;
+    }
+    .code-string {
+      color: #50fa7b;
+    }
+    .code-number {
+      color: #bd93f9;
+    }
+    .code-comment {
+      color: #6272a4;
+    }
+    .live-preview {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: white;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      margin: 1rem 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .live-preview iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .live-preview-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15,23,42,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .live-preview:hover .live-preview-overlay {
+      opacity: 1;
+    }
+    .live-preview-btn {
+      padding: 0.7rem 1.5rem;
+      background: var(--gradient);
+      color: #020617;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .live-preview-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(8,47,73,0.5);
+    }
+    .architecture-diagram {
+      width: 100%;
+      max-width: 800px;
+      margin: 2rem auto;
+      background: rgba(15,23,42,0.8);
+      border-radius: 1rem;
+      padding: 2rem;
+      border: 1px solid rgba(148,163,184,0.3);
+    }
+    .architecture-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .architecture-item {
+      background: rgba(56,189,248,0.1);
+      border: 1px solid rgba(56,189,248,0.3);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      text-align: center;
+      flex: 1;
+      margin: 0 0.5rem;
+      transition: all 0.3s ease;
+    }
+    .architecture-item:hover {
+      transform: translateY(-5px);
+      background: rgba(56,189,248,0.2);
+    }
+    .architecture-arrow {
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin: 0 1rem;
+    }
+    .architecture-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .architecture-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    @media (max-width: 900px) {
+      .architecture-row {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .architecture-arrow {
+        transform: rotate(90deg);
+      }
+    }
+
+    /* أنماط جديدة للعناصر المضافة */
+    .ai-learning-section {
+      background: linear-gradient(145deg, rgba(15,23,42,0.98), rgba(15,23,42,1));
+      border-radius: 1.2rem;
+      border: 1px solid rgba(56,189,248,0.4);
+      padding: 2rem;
+      margin: 2rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .learning-stages {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .learning-stage {
+      text-align: center;
+      padding: 1.5rem;
+      background: rgba(15,23,42,0.8);
+      border-radius: 1rem;
+      border: 1px solid rgba(148,163,184,0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .learning-stage:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(8,47,73,0.5);
+    }
+    
+    .stage-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.5rem;
+    }
+    
+    .mobile-expansion {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .mobile-feature {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    
+    .mobile-feature-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 0.8rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56,189,248,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    
+    .integration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .integration-card {
+      background: rgba(15,23,42,0.8);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(148,163,184,0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .integration-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(8,47,73,0.5);
+    }
+    
+    .integration-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 1rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56,189,248,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.8rem;
+    }
+    
+    .ai-ecosystem {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .ecosystem-card {
+      background: rgba(15,23,42,0.8);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148,163,184,0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .ecosystem-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(8,47,73,0.5);
+    }
+    
+    .ecosystem-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .ecosystem-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 0.8rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56,189,248,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    
+    .future-roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .roadmap-card {
+      background: rgba(15,23,42,0.8);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148,163,184,0.2);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .roadmap-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--gradient);
+    }
+    
+    .roadmap-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(8,47,73,0.5);
+    }
+    
+    .roadmap-phase {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    .comparison-chart {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    
+    .chart-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(15,23,42,0.8);
+      border-radius: 0.8rem;
+      border: 1px solid rgba(148,163,184,0.2);
+    }
+    
+    .chart-bar {
+      flex: 1;
+      height: 20px;
+      background: rgba(148,163,184,0.2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    .chart-fill {
+      height: 100%;
+      background: var(--gradient);
+      border-radius: 10px;
+    }
+    
+    @media (max-width: 900px) {
+      .learning-stages,
+      .integration-grid,
+      .future-roadmap {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .mobile-expansion,
+      .ai-ecosystem,
+      .comparison-chart {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .learning-stages,
+      .integration-grid,
+      .future-roadmap {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header id="mainHeader">
+    <div class="container">
+      <div class="nav-inner">
+        <div class="brand">
+          <div class="brand-mark">AI</div>
+          <div class="brand-text">
+            <span>SKY LOGIC</span>
+            <span>AI BUILDER PLATFORM</span>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="#about">الفكرة الأساسية</a>
+          <a href="#strengths">نقاط القوة</a>
+          <a href="#adaptive-learning">التعلم الآلي</a>
+          <a href="#mobile-expansion">تطبيقات الموبايل</a>
+          <a href="#external-integrations">التكاملات</a>
+          <a href="#ai-ecosystem">النظام البيئي</a>
+          <a href="#mvp">النسخة الأولى</a>
+          <a href="#roadmap">خطة التنفيذ</a>
+          <a href="#future-roadmap">الرؤية المستقبلية</a>
+          <a href="#demo">تجربة تفاعلية</a>
+          <a href="#money">أفكار الربح</a>
+          <a href="#tech">التقنيات المتقدمة</a>
+          <a href="#ai">الذكاء الاصطناعي</a>
+          <a href="#risks">التحديات</a>
+          <a href="#pricing">الباقات</a>
+          <a href="#contact">التواصل</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="#demo" class="btn btn-outline">جرب الآن</a>
+          <a href="#contact" class="btn btn-primary">ناقش المشروع معي</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          <span></span>
+        </button>
+      </div>
+      <div class="nav-mobile" id="navMobile">
+        <div class="container nav-mobile-inner">
+          <a href="#about">الفكرة الأساسية</a>
+          <a href="#strengths">نقاط القوة</a>
+          <a href="#adaptive-learning">التعلم الآلي</a>
+          <a href="#mobile-expansion">تطبيقات الموبايل</a>
+          <a href="#external-integrations">التكاملات</a>
+          <a href="#ai-ecosystem">النظام البيئي</a>
+          <a href="#mvp">النسخة الأولى</a>
+          <a href="#roadmap">خطة التنفيذ</a>
+          <a href="#future-roadmap">الرؤية المستقبلية</a>
+          <a href="#demo">تجربة تفاعلية</a>
+          <a href="#money">أفكار الربح</a>
+          <a href="#tech">التقنيات المتقدمة</a>
+          <a href="#ai">الذكاء الاصطناعي</a>
+          <a href="#risks">التحديات</a>
+          <a href="#pricing">الباقات</a>
+          <a href="#contact">التواصل</a>
+          <div class="nav-mobile-cta">
+            <a href="#demo" class="btn btn-outline" style="flex:1;">جرب الآن</a>
+            <a href="#contact" class="btn btn-primary" style="flex:1;">تواصل الآن</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="floating-elements">
+        <div class="floating-element" style="top: 10%; left: 5%; animation-delay: 0s;"></div>
+        <div class="floating-element" style="top: 20%; left: 80%; animation-delay: 1s;"></div>
+        <div class="floating-element" style="top: 60%; left: 10%; animation-delay: 2s;"></div>
+        <div class="floating-element" style="top: 80%; left: 70%; animation-delay: 3s;"></div>
+        <div class="floating-element" style="top: 40%; left: 90%; animation-delay: 4s;"></div>
+      </div>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-label">
+              <span class="dot"></span>
+              <span>منصة ذكاء اصطناعي تبني مشاريع رقمية كاملة حسب الميزانية – بأسلوب لعب تفاعلي</span>
+            </div>
+            <h1 class="hero-title">
+              <span>SKY LOGIC AI BUILDER</span><br />
+              خلّي أي شخص يبني موقعه، متجره، تطبيقه أو لعبته… كأنه يلعب.
+            </h1>
+            <p class="hero-sub">
+              مشروع <b>SKY LOGIC AI BUILDER</b> هو منصة SaaS تعتمد على الذكاء الاصطناعي، تسمح للمستخدم أن يحدد ميزانيته،
+              يختار نوع المشروع، يكتب فكرته… والمنصة تولّد له مشروع رقمي كامل: صفحة هبوط، متجر، لوحة تحكم،
+              تطبيق موبايل، لعبة بسيطة، فيديو، وحتى نموذج عمل تجاري – مع واجهة تفاعلية تشبه ألعاب البناء.
+            </p>
+            <div class="hero-actions">
+              <a href="#demo" class="btn btn-primary">جرب المنصة الآن</a>
+              <a href="#about" class="btn btn-outline">استعراض الفكرة الأساسية</a>
+            </div>
+            <div class="hero-meta">
+              <div class="hero-meta-item">
+                <span>نوع المشروع</span>
+                <span>منصة SaaS + AI لبناء مشاريع رقمية</span>
+              </div>
+              <div class="hero-meta-item">
+                <span>المستهدف</span>
+                <span>أصحاب البزنس، المبرمجين، صناع المحتوى، وكل من عنده فكرة.</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <div class="hero-chip">
+                <span class="dot"></span>
+                محاكاة مصغّرة لتجربة المستخدم
+              </div>
+              <span style="color:var(--muted);font-size:0.78rem;">Game-Like Project Builder</span>
+            </div>
+            <div class="hero-window">
+              <div class="hero-window-header">
+                <div class="hero-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span>user/session: skylogic-ai-builder</span>
+              </div>
+              <div class="hero-simulation">
+                <div class="hero-sim-row">
+                  <div style="min-width:120px;">
+                    <div class="hero-sim-label">1) اختيار الميزانية</div>
+                    <div style="font-size:0.8rem;">ميزانيتك الآن: <b>200$</b></div>
+                  </div>
+                  <div class="hero-slider">
+                    <div class="hero-slider-fill"></div>
+                  </div>
+                </div>
+                <div class="hero-sim-row">
+                  <div style="min-width:130px;">
+                    <div class="hero-sim-label">2) نوع المشروع</div>
+                    <div style="font-size:0.8rem;">Landing Page + متجر بسيط</div>
+                  </div>
+                  <div style="font-size:0.76rem;color:var(--muted);text-align:left;">
+                    موقع + سلة + طلبات، يناسب بزنس حقيقي.
+                  </div>
+                </div>
+                <div style="margin-top:0.6rem;">
+                  <div class="hero-sim-label">3) ماذا يبني الذكاء الاصطناعي؟</div>
+                  <ul class="feature-list" style="margin-top:0.3rem;">
+                    <li>تصميم صفحة هبوط كاملة مع أقسام (Hero / Features / CTA).</li>
+                    <li>مولّد كود HTML/CSS/JS جاهز للنشر أو التعديل.</li>
+                    <li>لوحة تحكم بسيطة لإدارة المنتجات والعملاء.</li>
+                    <li>إمكانية تخصيص الألوان والنصوص قبل التحميل.</li>
+                    <li>نموذج عمل أولي (Business Model Canvas) مخصص لفكرتك.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="hero-badge-bottom">
+              <span class="label">خلاصة:</span>
+              <span>من ميزانية + فكرة بسيطة → إلى مشروع حقيقي يمكن استخدامه أو بيعه.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الفكرة الأساسية -->
+    <section id="about">
+      <div class="container">
+        <h2>الفكرة الأساسية للمشروع</h2>
+        <p class="section-sub">
+          الهدف من منصة <b>SKY LOGIC AI BUILDER</b> هو اختصار رحلة بناء مشروع رقمي
+          (موقع، متجر، تطبيق، لعبة، لوحة تحكم، فيديو، نموذج عمل…) إلى خطوات بسيطة: المستخدم يحدد الميزانية،
+          يختار نوع مشروعه، يكتب وصف بسيط، والذكاء الاصطناعي يتولى كل شيء من التصميم إلى الكود،
+          مع تجربة استخدام تفاعلية تشبه الألعاب.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">💰</div>
+            <div class="card-title">تحديد الميزانية أولاً</div>
+            <div class="card-text">
+              خطوة البداية هي تحديد الميزانية (مثلاً من 10$ إلى 2000$)، ومن خلالها يحدد النظام
+              ماذا يمكن أن يحصل عليه المستخدم: صفحة بسيطة، متجر، لوحة تحكم، أو مشروع أكبر مع نموذج عمل كامل.
+            </div>
+            <div class="tag"><span class="tag-dot"></span><span>Budget Engine</span></div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎮</div>
+            <div class="card-title">تجربة تشبه لعبة بناء</div>
+            <div class="card-text">
+              واجهة المنصة ليست مجرد فورم ممل، بل شبيهة بألعاب البناء:
+              خطوات، مستويات (Levels)، شريط تقدم، وإحساس أن المستخدم "يلعب" وهو يبني مشروعه.
+            </div>
+            <div class="tag"><span class="tag-dot"></span><span>Game UX</span></div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🤖</div>
+            <div class="card-title">ذكاء اصطناعي يبني المشروع</div>
+            <div class="card-text">
+              بعد إدخال البيانات، يقوم الذكاء الاصطناعي بتوليد تصميم الصفحة، النصوص، الكود،
+              وربما التطبيق أو اللعبة أو الفيديو في مراحل متقدمة، بالإضافة إلى نموذج عمل تجاري مخصص.
+            </div>
+            <div class="tag"><span class="tag-dot"></span><span>AI Generator</span></div>
+          </div>
+        </div>
+        <div class="stats-section">
+          <div class="stat-box">
+            <div class="stat-number">95%</div>
+            <div class="stat-description">توفير في الوقت</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">70%</div>
+            <div class="stat-description">توفير في التكلفة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">150+</div>
+            <div class="stat-description">نموذج مشروع جاهز</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">24/7</div>
+            <div class="stat-description">دعم الذكاء الاصطناعي</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- نقاط القوة -->
+    <section id="strengths">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">لماذا SKY LOGIC مختلفة؟</div>
+          <h2>نقاط القوة الإستراتيجية للمشروع</h2>
+          <p class="section-sub">
+            هذه ليست مجرد أداة بناء مواقع، بل منصة كاملة تربط بين الذكاء الاصطناعي، تجربة الألعاب،
+            ونماذج أعمال SaaS الحديثة، مع إضافات مبتكرة جديدة.
+          </p>
+        </div>
+        <div class="grid-4">
+          <div class="feature-card">
+            <div class="feature-card-icon"><i class="fas fa-layer-group"></i></div>
+            <div class="feature-card-title">منصة واحدة لكل شيء</div>
+            <div class="feature-card-text">
+              بناء صفحات هبوط، متاجر، تطبيقات، ألعاب، لوحات تحكم، وفيديوهات ترويجية من نفس المنصة.
+            </div>
+            <ul class="feature-list-advanced">
+              <li>تقليل التشتت بين أدوات مختلفة.</li>
+              <li>تجربة موحدة للمستخدم.</li>
+              <li>إمكانية التوسع لمنتجات جديدة بسهولة.</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon"><i class="fas fa-gamepad"></i></div>
+            <div class="feature-card-title">تجربة تشبه الألعاب</div>
+            <div class="feature-card-text">
+              تحويل خطوات بناء مشروع إلى Levels ومراحل، يجعل التعلم والاستخدام ممتعًا وليس مرهقًا.
+            </div>
+            <ul class="feature-list-advanced">
+              <li>رفع التزام المستخدم بالمنصة.</li>
+              <li>تقليل معدل ترك المنصة (Churn).</li>
+              <li>اختلاف واضح عن منصات المنافسين.</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon"><i class="fas fa-brain"></i></div>
+            <div class="feature-card-title">ذكاء اصطناعي عميق</div>
+            <div class="feature-card-text">
+              المنصة لا تولد الكود فقط؛ بل تحلل الفكرة، تقترح تحسينات، وتتعلم من المشاريع السابقة.
+            </div>
+            <ul class="feature-list-advanced">
+              <li>تحسين جودة المشاريع مع الوقت.</li>
+              <li>إمكانية تقديم توصيات ذكية للمستخدم.</li>
+              <li>بناء Data قوية عن السوق والمشاريع.</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <div class="feature-card-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="feature-card-title">جاهزية للاستثمار</div>
+            <div class="feature-card-text">
+              نموذج عمل واضح، قابل للتوسع، ويخدم شريحة كبيرة في السوق العربي والعالمي.
+            </div>
+            <ul class="feature-list-advanced">
+              <li>اشتراكات شهرية + Marketplace.</li>
+              <li>إضافة خدمات B2B للشركات.</li>
+              <li>إمكانية بناء نسخة White-Label لشركات أخرى.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- أفكار متطورة جديدة -->
+    <section id="new-ideas">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">أفكار مبتكرة جديدة</div>
+          <h2>إضافات استراتيجية متطورة للمنصة</h2>
+          <p class="section-sub">
+            أفكار مبتكرة ومتطورة يمكن دمجها في المنصة لجعلها أكثر تميزًا وقوة في السوق التنافسي.
+          </p>
+        </div>
+        <div class="grid-3">
+          <div class="new-feature-card">
+            <div class="new-feature-card-icon"><i class="fas fa-lightbulb"></i></div>
+            <div class="new-feature-card-title">Business Model Canvas AI</div>
+            <div class="new-feature-card-text">
+              يولد الذكاء الاصطناعي نموذج عمل تجاري كامل (Business Model Canvas) للمشروع المقترح،
+              يشمل الشرائح المستهدفة، قنوات التوزيع، مصادر الإيرادات، والتكاليف الرئيسية.
+            </div>
+          </div>
+          <div class="new-feature-card">
+            <div class="new-feature-card-icon"><i class="fas fa-users"></i></div>
+            <div class="new-feature-card-title">AI Team Simulator</div>
+            <div class="new-feature-card-text">
+              محاكاة فريق عمل كامل: AI Designer + AI Developer + AI Marketer + AI Support،
+              كل واحد يساهم في بناء جوانب مختلفة من المشروع تلقائيًا.
+            </div>
+          </div>
+          <div class="new-feature-card">
+            <div class="new-feature-card-icon"><i class="fas fa-language"></i></div>
+            <div class="new-feature-card-title">دعم متعدد اللغات تلقائي</div>
+            <div class="new-feature-card-text">
+              عند إنشاء أي مشروع، توليد نسخ تلقائية بلغات متعددة (عربي، إنجليزي، فرنسي، إسباني...)
+              مع الحفاظ على التصميم والوظائف الكاملة.
+            </div>
+          </div>
+          <div class="new-feature-card">
+            <div class="new-feature-card-icon"><i class="fas fa-mobile-alt"></i></div>
+            <div class="new-feature-card-title">PWA Generator تلقائي</div>
+            <div class="new-feature-card-text">
+              أي موقع أو متجر يتم إنشاؤه يتحول تلقائيًا إلى تطبيق ويب تقدمي (PWA)
+              مع أيقونة على الهاتف، إشعارات، ووظائف Offline.
+            </div>
+          </div>
+          <div class="new-feature-card">
+            <div class="new-feature-card-icon"><i class="fas fa-rocket"></i></div>
+            <div class="new-feature-card-title">AI Go-to-Market Plan</div>
+            <div class="new-feature-card-text">
+              بعد إنشاء المشروع، يقدم الذكاء الاصطناعي خطة تسويق كاملة:
+              منصات مستهدفة، محتوى مقترح، جدول نشر، وتحليل منافسين.
+            </div>
+          </div>
+          <div class="new-feature-card">
+            <div class="new-feature-card-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="new-feature-card-title">AI Security & Compliance</div>
+            <div class="new-feature-card-text">
+              فحص تلقائي لأمان المشروع المولد، مع توصيات لتحسين الأمان والتوافق مع
+              اللوائح مثل GDPR وحماية بيانات المستخدمين.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- نظام التعلم الآلي المتكيف -->
+    <section id="adaptive-learning">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">نظام تعلم آلي متكيف</div>
+          <h2>منصة تتعلم منك وتتكيف مع احتياجاتك</h2>
+          <p class="section-sub">
+            نظام ذكي يتعلم من تفضيلاتك وسلوكك لتحسين تجربة البناء وتقديم اقتراحات أكثر ذكاءً مع مرور الوقت.
+          </p>
+        </div>
+        <div class="ai-learning-section">
+          <div class="learning-stages">
+            <div class="learning-stage">
+              <div class="stage-icon">
+                <i class="fas fa-brain"></i>
+              </div>
+              <h3>تحليل التفضيلات</h3>
+              <p>يتعلم النظام تفضيلاتك في التصميم والألوان والأنماط</p>
+            </div>
+            <div class="learning-stage">
+              <div class="stage-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <h3>تتبع الأداء</h3>
+              <p>يتتبع أداء مشاريعك السابقة ويحلل نقاط القوة والضعف</p>
+            </div>
+            <div class="learning-stage">
+              <div class="stage-icon">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <h3>اقتراحات ذكية</h3>
+              <p>يقدم اقتراحات مخصصة بناءً على مشاريعك السابقة</p>
+            </div>
+            <div class="learning-stage">
+              <div class="stage-icon">
+                <i class="fas fa-robot"></i>
+              </div>
+              <h3>تحسين تلقائي</h3>
+              <p>يحسن تلقائياً من جودة المخرجات بناءً على تعليقاتك</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- التوسع في تطبيقات الموبايل -->
+    <section id="mobile-expansion">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">توسع في عالم الموبايل</div>
+          <h2>بناء تطبيقات موبايل أصلية باستخدام الذكاء الاصطناعي</h2>
+          <p class="section-sub">
+            تطوير قدرات المنصة لتشمل بناء تطبيقات موبايل أصلية (iOS و Android) من وصف نصي بسيط.
+          </p>
+        </div>
+        <div class="mobile-expansion">
+          <div>
+            <h3 style="color: var(--accent); margin-bottom: 1rem;">مميزات بناء تطبيقات الموبايل</h3>
+            <div class="mobile-feature">
+              <div class="mobile-feature-icon">
+                <i class="fab fa-apple"></i>
+              </div>
+              <div>
+                <h4>تطبيقات iOS أصلية</h4>
+                <p>توليد كود Swift أصلي متوافق مع معايير Apple</p>
+              </div>
+            </div>
+            <div class="mobile-feature">
+              <div class="mobile-feature-icon">
+                <i class="fab fa-android"></i>
+              </div>
+              <div>
+                <h4>تطبيقات Android أصلية</h4>
+                <p>توليد كود Kotlin أصلي متوافق مع معايير Google</p>
+              </div>
+            </div>
+            <div class="mobile-feature">
+              <div class="mobile-feature-icon">
+                <i class="fas fa-mobile-alt"></i>
+              </div>
+              <div>
+                <h4>تطبيقات هجينة</h4>
+                <p>بناء تطبيقات React Native أو Flutter للوصول لأكبر قاعدة مستخدمين</p>
+              </div>
+            </div>
+            <div class="mobile-feature">
+              <div class="mobile-feature-icon">
+                <i class="fas fa-cloud-upload-alt"></i>
+              </div>
+              <div>
+                <h4>نشر تلقائي</h4>
+                <p>نشر تلقائي على متاجر التطبيقات مع إدارة الشهادات والتوقيعات</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 style="color: var(--accent); margin-bottom: 1rem;">عملية البناء الآلي</h3>
+            <ul class="feature-list">
+              <li>تحليل المتطلبات وتصميم واجهات المستخدم تلقائياً</li>
+              <li>توليد كود التطبيق مع التعليقات التوضيحية</li>
+              <li>اختبار تلقائي للتطبيقات على أجهزة افتراضية</li>
+              <li>تحسين أداء التطبيق واستهلاك البطارية</li>
+              <li>توليد أيقونات تطبيقات مخصصة باستخدام الذكاء الاصطناعي</li>
+              <li>دمج خدمات الطرف الثالث (دفع، إشعارات، تحليلات)</li>
+              <li>تحديثات تلقائية للتطبيقات المنشورة</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- التكامل مع المنصات الخارجية -->
+    <section id="external-integrations">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">تكامل شامل مع المنصات الخارجية</div>
+          <h2>ربط مشاريعك بالعالم الخارجي</h2>
+          <p class="section-sub">
+            إمكانية التكامل التلقائي مع عشرات المنصات والخدمات الخارجية لتعزيز قدرات مشاريعك.
+          </p>
+        </div>
+        <div class="integration-grid">
+          <div class="integration-card">
+            <div class="integration-icon">
+              <i class="fas fa-shopping-cart"></i>
+            </div>
+            <h3>منصات الدفع</h3>
+            <p>Stripe, PayPal, Paymob, Apple Pay, Google Pay</p>
+          </div>
+          <div class="integration-card">
+            <div class="integration-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <h3>البريد الإلكتروني</h3>
+            <p>Mailchimp, SendGrid, Mailgun, Amazon SES</p>
+          </div>
+          <div class="integration-card">
+            <div class="integration-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <h3>قواعد البيانات</h3>
+            <p>Firebase, MongoDB, PostgreSQL, MySQL</p>
+          </div>
+          <div class="integration-card">
+            <div class="integration-icon">
+              <i class="fas fa-cloud"></i>
+            </div>
+            <h3>خدمات السحابة</h3>
+            <p>AWS, Google Cloud, Microsoft Azure, Vercel</p>
+          </div>
+          <div class="integration-card">
+            <div class="integration-icon">
+              <i class="fas fa-chart-bar"></i>
+            </div>
+            <h3>التحليلات</h3>
+            <p>Google Analytics, Mixpanel, Hotjar, Amplitude</p>
+          </div>
+          <div class="integration-card">
+            <div class="integration-icon">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h3>الدردشة والدعم</h3>
+            <p>Intercom, Drift, Crisp, Zendesk, Freshchat</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- نظام بيئي للذكاء الاصطناعي -->
+    <section id="ai-ecosystem">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">نظام بيئي متكامل للذكاء الاصطناعي</div>
+          <h2>منصة لا تتوقف عن التعلم والتطور</h2>
+          <p class="section-sub">
+            نظام بيئي متكامل حيث تتعلم النماذج من بعضها البعض وتتحسن مع كل مشروع جديد.
+          </p>
+        </div>
+        <div class="ai-ecosystem">
+          <div class="ecosystem-card">
+            <div class="ecosystem-header">
+              <div class="ecosystem-icon">
+                <i class="fas fa-network-wired"></i>
+              </div>
+              <div>
+                <h3>شبكة نماذج متكاملة</h3>
+                <p style="color: var(--muted); font-size: 0.9rem;">نماذج متخصصة تتعاون لإنتاج أفضل النتائج</p>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>نموذج متخصص في تصميم واجهات المستخدم</li>
+              <li>نموذج متخصص في كتابة الكود البرمجي</li>
+              <li>نموذج متخصص في تحليل الأعمال والنماذج التجارية</li>
+              <li>نموذج متخصص في التسويق والمحتوى</li>
+              <li>نموذج رئيسي ينسق بين جميع النماذج</li>
+            </ul>
+          </div>
+          <div class="ecosystem-card">
+            <div class="ecosystem-header">
+              <div class="ecosystem-icon">
+                <i class="fas fa-chart-network"></i>
+              </div>
+              <div>
+                <h3>التعلم التعاوني</h3>
+                <p style="color: var(--muted); font-size: 0.9rem;">النماذج تتعلم من نجاحات وإخفاقات بعضها البعض</p>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>مشاركة المعرفة بين النماذج المختلفة</li>
+              <li>تحسين مستمر بناءً على تعليقات المستخدمين</li>
+              <li>اكتشاف أنماط جديدة في احتياجات المستخدمين</li>
+              <li>تطوير تلقائي لاستراتيجيات بناء أكثر فعالية</li>
+              <li>تكيف مع الاتجاهات والتقنيات الجديدة</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- النسخة الأولى (MVP) -->
+    <section id="mvp">
+      <div class="container">
+        <h2>النسخة الأولى (MVP) – ما الذي سنبدأ به الآن؟</h2>
+        <p class="section-sub">
+          بما أن التنفيذ في البداية سيكون عن طريق شخص واحد، فسيتم التركيز على نسخة أولى قوية ولكن محددة:
+          <b>مولّد صفحات هبوط (Landing Pages) ذكي</b> يعتمد على الميزانية ونوع المشروع، مع إمكانية معاينة وتحميل الكود.
+        </p>
+        <div class="grid-2">
+          <div class="highlight-section" style="margin:0;">
+            <h3 class="highlight-section-title" style="font-size:1.1rem; margin-bottom:0.8rem;">
+              ما الذي يقدمه الـ MVP فعلياً؟
+            </h3>
+            <p class="highlight-section-text" style="margin-bottom:1rem;">
+              النسخة الأولى تركز على نقطة واحدة لكن قوية: توليد صفحة هبوط كاملة جاهزة للإطلاق، مع قابلية تطويرها لاحقًا
+              إلى متجر أو تطبيق كامل، ودعم إنشاء نموذج عمل أولي بسيط.
+            </p>
+            <ul class="feature-list">
+              <li>واجهة اختيار الميزانية عبر Slider تفاعلي.</li>
+              <li>اختيار نوع المشروع (متجر، خدمة، مدرب، مطعم،…)</li>
+              <li>تحديد مجال المشروع (رياضة، تعليم،…)</li>
+              <li>كتابة وصف بسيط للفكرة.</li>
+              <li>توليد صفحة هبوط HTML/CSS/JS جاهزة مع معاينة فورية.</li>
+              <li>إمكانية تحميل الكود أو نسخه إلى GitHub مباشرة.</li>
+              <li>نموذج عمل أولي (Business Model Canvas) مبسط.</li>
+            </ul>
+          </div>
+          <div class="highlight-section" style="margin:0;">
+            <h3 class="highlight-section-title" style="font-size:1.1rem; margin-bottom:0.8rem;">
+              التقنيات المستخدمة في النسخة الأولى
+            </h3>
+            <p class="highlight-section-text" style="margin-bottom:1rem;">
+              سيتم بناء النسخة الأولى باستخدام Stack قوي وواقعي يمكن لأي فريق أو مستثمر مراجعته وتطويره لاحقاً:
+            </p>
+            <ul class="feature-list">
+              <li>Next.js + React + TypeScript (واجهة + API في نفس المشروع).</li>
+              <li>Tailwind CSS لسرعة التصميم وتوحيد الأسلوب.</li>
+              <li>Prisma + PostgreSQL لحفظ المشاريع والمخرجات.</li>
+              <li>طبقة Fake AI في البداية (قوالب ذكية) مع إمكانية ربط API لاحقاً.</li>
+              <li>نشر المشروع على Vercel وإتاحته كتجربة حية.</li>
+              <li>إضافة مكتبة لتحليل النصوص (NLP) لفهم الفكرة بشكل أفضل.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tech-stack">
+          <div class="tech-item">
+            <div class="tech-icon">
+              <i class="fab fa-react"></i>
+            </div>
+            <div class="tech-name">React</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-icon">
+              <i class="fab fa-node-js"></i>
+            </div>
+            <div class="tech-name">Node.js</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <div class="tech-name">PostgreSQL</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-icon">
+              <i class="fab fa-python"></i>
+            </div>
+            <div class="tech-name">Python</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-icon">
+              <i class="fas fa-brain"></i>
+            </div>
+            <div class="tech-name">AI/ML</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-icon">
+              <i class="fas fa-language"></i>
+            </div>
+            <div class="tech-name">NLP</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- خطة التنفيذ (Roadmap) -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">خريطة الطريق</div>
+          <h2>مراحل بناء وتطوير المنصة</h2>
+          <p class="section-sub">
+            توضح هذه الخريطة كيف يمكن تنفيذ المشروع على مراحل واضحة، من MVP بسيط إلى منصة متكاملة.
+          </p>
+        </div>
+        <div class="timeline-section">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <h3>المرحلة 1 – بناء MVP (1–2 شهر)</h3>
+                <p>
+                  • تنفيذ مولّد صفحات الهبوط بالـ Next.js وTailwind.<br>
+                  • ربط قاعدة بيانات بسيطة لحفظ المشاريع.<br>
+                  • دعم نموذج عمل أولي بسيط.<br>
+                  • تجربة أولية مع مستخدمين محدودين (Friends & Early Adopters).
+                </p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <h3>المرحلة 2 – إضافة Marketplace بسيط (2–3 شهر)</h3>
+                <p>
+                  • إضافة قوالب جاهزة للبيع داخل المنصة.<br>
+                  • تمكين المبرمجين والمصممين من رفع قوالبهم.<br>
+                  • نظام بسيط لنسبة المنصة من المبيعات.<br>
+                  • دعم متعدد اللغات للقوالب.
+                </p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <h3>المرحلة 3 – طبقة AI أعمق (3–6 أشهر)</h3>
+                <p>
+                  • ربط نماذج ذكاء اصطناعي خارجية لتوليد كود ونصوص.<br>
+                  • بناء AI Designer + AI Developer بشكل تدريجي.<br>
+                  • إضافة دعم PWA تلقائي لكل مشروع.<br>
+                  • تحسين تجربة المستخدم بناءً على البيانات الفعلية.
+                </p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <h3>المرحلة 4 – الدخول لسوق B2B والشركات</h3>
+                <p>
+                  • تقديم نسخ خاصة للشركات والوكالات.<br>
+                  • دعم Team Accounts وRoles وصلاحيات مختلفة.<br>
+                  • تقديم Dashboards متقدمة وتحليلات.<br>
+                  • دمج خطة Go-to-Market تلقائية لكل مشروع.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="highlight-section">
+          <div class="highlight-section-title">ملخص سريع لصاحب القرار</div>
+          <p class="highlight-section-text">
+            المرحلة الأولى تحتاج إلى مطور واحد (أو فريق صغير) يمكنه إخراج نسخة حية خلال أشهر قليلة.
+            بعد إثبات الفكرة وجمع أول دفعة من المستخدمين، يمكن توسيع الفريق والانتقال لمراحل AI المتقدمة
+            وMarketplace وباقات الشركات مع الإضافات المبتكرة الجديدة.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- خارطة الطريق المستقبلية -->
+    <section id="future-roadmap">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">رؤية مستقبلية طموحة</div>
+          <h2>توسعات مستقبلية للمنصة</h2>
+          <p class="section-sub">
+            خارطة طريق طموحة لتوسيع قدرات المنصة وفتح آفاق جديدة في عالم البناء بالذكاء الاصطناعي.
+          </p>
+        </div>
+        <div class="future-roadmap">
+          <div class="roadmap-card">
+            <div class="roadmap-phase">المرحلة 1 - 2025</div>
+            <h3>بناء النظام الأساسي</h3>
+            <ul class="feature-list">
+              <li>إطلاق مولّد صفحات الهبوط المتقدم</li>
+              <li>دمج أولى طبقات الذكاء الاصطناعي</li>
+              <li>بناء قاعدة المستخدمين الأولى</li>
+              <li>جمع البيانات وتحسين الخوارزميات</li>
+            </ul>
+          </div>
+          <div class="roadmap-card">
+            <div class="roadmap-phase">المرحلة 2 - 2026</div>
+            <h3>التوسع في الخدمات</h3>
+            <ul class="feature-list">
+              <li>إطلاق مولّد المتاجر الإلكترونية</li>
+              <li>دمج خدمات الدفع والشحن</li>
+              <li>إطلاق مولّد تطبيقات الموبايل</li>
+              <li>التوسع في الأسواق العربية والدولية</li>
+            </ul>
+          </div>
+          <div class="roadmap-card">
+            <div class="roadmap-phase">المرحلة 3 - 2026</div>
+            <h3>المنصة الشاملة</h3>
+            <ul class="feature-list">
+              <li>إطلاق مولّد الألعاب البسيطة</li>
+              <li>دمج الواقع المعزز والافتراضي</li>
+              <li>منصة تعلم آلي للمطورين</li>
+              <li>التحول إلى شركة تقنية رائدة</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تجربة تفاعلية -->
+    <section id="demo">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">تجربة المنصة</div>
+          <h2>تجربة تفاعلية مع المنصة</h2>
+          <p class="section-sub">جرب كيف تعمل المنصة في بيئة محاكاة تفاعلية</p>
+        </div>
+        <div class="interactive-demo">
+          <div class="floating-shapes">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+          </div>
+          <div class="demo-controls">
+            <button class="demo-button active" data-type="website">موقع إلكتروني</button>
+            <button class="demo-button" data-type="store">متجر إلكتروني</button>
+            <button class="demo-button" data-type="app">تطبيق ويب</button>
+            <button class="demo-button" data-type="game">لعبة بسيطة</button>
+          </div>
+          <div class="demo-output">
+            <div class="ai-avatar">
+              <i class="fas fa-robot"></i>
+            </div>
+            <h3 style="color: var(--accent); margin-bottom: 1rem;">Sky Logic AI Builder</h3>
+            <p style="text-align: center; color: var(--muted); margin-bottom: 1.5rem;">
+              اختر نوع المشروع من الأعلى وشاهد كيف يبني الذكاء الاصطناعي مشروعك خطوة بخطوة
+            </p>
+            <div class="output-placeholder active" id="outputPreview">
+              <div style="text-align: center;">
+                <i class="fas fa-laptop-code" style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent);"></i>
+                <p>سيظهر هنا معاينة حية للمشروع الذي سيتم إنشاؤه</p>
+              </div>
+            </div>
+            <div class="progress-ring" style="margin-top: 1.5rem;">
+              <svg class="progress-ring-circle" width="120" height="120">
+                <circle class="progress-ring-bg" cx="60" cy="60" r="45" />
+                <circle class="progress-ring-fill" cx="60" cy="60" r="45" />
+              </svg>
+              <div class="progress-text">75%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- أفكار الربح -->
+    <section id="money">
+      <div class="container">
+        <h2>أفكار الربح من المنصة</h2>
+        <p class="section-sub">
+          المنصة ليست مجرد أداة تقنية، بل مشروع تجاري يمكن أن يحقق دخل مستمر (Recurring)
+          من خلال عدة نماذج ربح مختلفة، مع إضافات مبتكرة جديدة.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">💳</div>
+            <div class="card-title">نظام اشتراكات</div>
+            <div class="card-text">
+              تقديم خطط مختلفة:
+            </div>
+            <ul class="feature-list">
+              <li>Free: عدد محدود من التوليدات شهرياً.</li>
+              <li>Pro: عدد أكبر + ميزات إضافية.</li>
+              <li>Ultra: توليد غير محدود + نشر تلقائي + AI متقدم.</li>
+              <li>Enterprise: دعم فني مخصص + White Label.</li>
+            </ul>
+            <div class="tag"><span class="tag-dot"></span><span>Recurring Revenue</span></div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🧩</div>
+            <div class="card-title">بيع Features إضافية</div>
+            <div class="card-text">
+              يمكن بيع ميزات منفصلة مثل:
+            </div>
+            <ul class="feature-list">
+              <li>توليد لوجو وهوية بصرية.</li>
+              <li>تحسين SEO بالذكاء الاصطناعي.</li>
+              <li>رفع المشروع تلقائياً على استضافة جاهزة.</li>
+              <li>دعم فني مخصص للشركات.</li>
+              <li>تحليل أمان تلقائي.</li>
+              <li>خطة تسويق مخصصة (Go-to-Market).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🏪</div>
+            <div class="card-title">بيع قوالب جاهزة</div>
+            <div class="card-text">
+              متجر داخلي لبيع:
+            </div>
+            <ul class="feature-list">
+              <li>قوالب متاجر إلكترونية.</li>
+              <li>قوالب صفحات هبوط عالية التحويل.</li>
+              <li>قوالب ألعاب HTML بسيطة.</li>
+              <li>قوالب لوحات تحكم جاهزة.</li>
+              <li>نماذج عمل تجارية جاهزة حسب المجال.</li>
+              <li>قوالب فيديو ترويجي جاهزة.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- باقات التسعير -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">خطط الأسعار</div>
+          <h2>باقات متنوعة تناسب جميع المستخدمين</h2>
+          <p class="section-sub">اختر الباقة التي تناسب احتياجاتك وميزانيتك</p>
+        </div>
+        <div class="pricing-table">
+          <div class="pricing-card">
+            <div class="pricing-name">الباقة الأساسية</div>
+            <div class="pricing-price">49$</div>
+            <div class="pricing-period">شهرياً</div>
+            <ul class="pricing-features">
+              <li><i class="fas fa-check"></i> 5 مشاريع شهرياً</li>
+              <li><i class="fas fa-check"></i> صفحات هبوط أساسية</li>
+              <li><i class="fas fa-check"></i> معاينة مباشرة</li>
+              <li><i class="fas fa-check"></i> تحميل الكود</li>
+              <li><i class="fas fa-check"></i> نموذج عمل أولي</li>
+              <li><i class="fas fa-times"></i> متاجر إلكترونية</li>
+              <li><i class="fas fa-times"></i> نشر تلقائي</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline" style="width: 100%;">اختر هذه الباقة</a>
+          </div>
+          <div class="pricing-card popular">
+            <div class="pricing-name">الباقة المتقدمة</div>
+            <div class="pricing-price">99$</div>
+            <div class="pricing-period">شهرياً</div>
+            <ul class="pricing-features">
+              <li><i class="fas fa-check"></i> 20 مشروع شهرياً</li>
+              <li><i class="fas fa-check"></i> صفحات هبوط متقدمة</li>
+              <li><i class="fas fa-check"></i> متاجر إلكترونية</li>
+              <li><i class="fas fa-check"></i> تطبيقات ويب بسيطة</li>
+              <li><i class="fas fa-check"></i> نشر تلقائي</li>
+              <li><i class="fas fa-check"></i> نموذج عمل متقدم</li>
+              <li><i class="fas fa-times"></i> ألعاب تفاعلية</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary" style="width: 100%;">اختر هذه الباقة</a>
+          </div>
+          <div class="pricing-card">
+            <div class="pricing-name">الباقة الاحترافية</div>
+            <div class="pricing-price">199$</div>
+            <div class="pricing-period">شهرياً</div>
+            <ul class="pricing-features">
+              <li><i class="fas fa-check"></i> مشاريع غير محدودة</li>
+              <li><i class="fas fa-check"></i> جميع أنواع المشاريع</li>
+              <li><i class="fas fa-check"></i> ألعاب تفاعلية</li>
+              <li><i class="fas fa-check"></i> فيديوهات ترويجية</li>
+              <li><i class="fas fa-check"></i> دعم فني مخصص</li>
+              <li><i class="fas fa-check"></i> API متقدم</li>
+              <li><i class="fas fa-check"></i> خطة تسويق تلقائية</li>
+              <li><i class="fas fa-check"></i> تحليل أمان</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline" style="width: 100%;">اختر هذه الباقة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- التقنيات المتقدمة -->
+    <section id="tech">
+      <div class="container">
+        <h2>أفكار تقنية متقدمة يمكن إضافتها</h2>
+        <p class="section-sub">
+          بعد نجاح النسخة الأولى، يمكن تحويل المنصة إلى نظام متكامل يعتمد على طبقات تقنية قوية
+          تناسب شركات وفرق كاملة، مع إضافات مبتكرة جديدة.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <div class="card-title">تحليل الفكرة قبل التوليد</div>
+            <div class="card-text">
+              نظام يقوم بتحليل فكرة المستخدم قبل بناء المشروع:
+            </div>
+            <ul class="feature-list">
+              <li>تقدير وقت التنفيذ الحقيقي.</li>
+              <li>تقدير ميزانية منطقية للمستقبل.</li>
+              <li>اقتراح مميزات إضافية تحسن المشروع.</li>
+              <li>تحليل السوق والمنافسين.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🚀</div>
+            <div class="card-title">نشر تلقائي Auto Deploy</div>
+            <div class="card-text">
+              إمكانية نشر المشروع بضغطة زر على:
+            </div>
+            <ul class="feature-list">
+              <li>GitHub Pages.</li>
+              <li>Vercel.</li>
+              <li>Cloudflare Pages.</li>
+              <li>استضافة مملوكة للمنصة نفسها.</li>
+              <li>تحويل تلقائي إلى تطبيق PWA.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🧱</div>
+            <div class="card-title">نظام نسخ متعددة للمشروع</div>
+            <div class="card-text">
+              دعم نسخ Draft:
+            </div>
+            <ul class="feature-list">
+              <li>حفظ عدة إصدارات من نفس الفكرة.</li>
+              <li>مقارنة بين النسخ (قبل / بعد).</li>
+              <li>الرجوع لإصدار سابق وقت الحاجة.</li>
+              <li>دمج بين نسختين مختلفتين.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔧</div>
+            <div class="card-title">AI Code Editor مدمج</div>
+            <div class="card-text">
+              محرر أكواد ذكي مدمج يسمح للمستخدم:
+            </div>
+            <ul class="feature-list">
+              <li>تعديل الكود المولد مباشرة.</li>
+              <li>اقتراحات تلقائية لتحسين الكود.</li>
+              <li>فحص أمان تلقائي.</li>
+              <li>تحويل الكود بين اللغات (React to Vue).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">📈</div>
+            <div class="card-title">AI Analytics Dashboard</div>
+            <div class="card-text">
+              لوحة تحكم تحليلية ذكية تعرض:
+            </div>
+            <ul class="feature-list">
+              <li>أداء الموقع بعد النشر.</li>
+              <li>تحليل سلوك الزوار.</li>
+              <li>توصيات لتحسين التحويل.</li>
+              <li>مقارنة مع المشاريع المشابهة.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🌐</div>
+            <div class="card-title">AI Localization Engine</div>
+            <div class="card-text">
+              محرك ترجمة وتوطين ذكي:
+            </div>
+            <ul class="feature-list">
+              <li>ترجمة تلقائية لواجهة المشروع.</li>
+              <li>التوافق مع الثقافة المحلية.</li>
+              <li>دعم العملات المحلية.</li>
+              <li>التوافق مع القوانين المحلية.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="demo-dashboard">
+          <div class="demo-header">
+            <div class="demo-title">لوحة تحكم تجريبية</div>
+            <div style="color: var(--accent); font-size: 0.9rem;">
+              <i class="fas fa-circle" style="color: var(--success); margin-left: 0.5rem;"></i>
+              النظام يعمل بكفاءة
+            </div>
+          </div>
+          <div class="demo-stats">
+            <div class="stat-card">
+              <div class="stat-value">1,247</div>
+              <div class="stat-label">مشروع مُنشأ</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">893</div>
+              <div class="stat-label">مستخدم نشط</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">98.7%</div>
+              <div class="stat-label">معدل الرضا</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">2.3s</div>
+              <div class="stat-label">متوسط وقت التوليد</div>
+            </div>
+          </div>
+          <div class="demo-preview">
+            <div class="demo-preview-placeholder">
+              <i class="fas fa-chart-line" style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--accent);"></i>
+              <div>إحصائيات حية لأداء المنصة (يمكن ربطها لاحقاً مع بيانات حقيقية).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الذكاء الاصطناعي -->
+    <section id="ai">
+      <div class="container">
+        <h2>أفكار ذكاء اصطناعي متقدمة يمكن إضافتها</h2>
+        <p class="section-sub">
+          قلب المشروع هو الذكاء الاصطناعي. بعد النسخة الأولى، يمكن تطوير طبقات AI تجعل المنصة تنافس
+          منصات ضخمة مثل Webflow وShopify وBuilder.io، مع إضافات مبتكرة جديدة.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">🎨</div>
+            <div class="card-title">AI Designer</div>
+            <div class="card-text">
+              طبقة ذكاء اصطناعي تصمم:
+            </div>
+            <ul class="feature-list">
+              <li>شعارات (Logos).</li>
+              <li>ألوان وهوية بصرية كاملة.</li>
+              <li>بانرات وصور ترويجية.</li>
+              <li>Icons مخصصة للموقع.</li>
+              <li>واجهات مستخدم تفاعلية.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">💻</div>
+            <div class="card-title">AI Developer</div>
+            <div class="card-text">
+              ذكاء يبني كود كامل:
+            </div>
+            <ul class="feature-list">
+              <li>React Components وNext.js Pages.</li>
+              <li>Tailwind Styles جاهزة.</li>
+              <li>API Routes.</li>
+              <li>Prisma Schemas ونماذج قواعد بيانات.</li>
+              <li>Mobile Responsive Design تلقائي.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎬</div>
+            <div class="card-title">AI Video Builder</div>
+            <div class="card-text">
+              من وصف بسيط لفيديو إعلان:
+            </div>
+            <ul class="feature-list">
+              <li>توليد نص وسيناريو.</li>
+              <li>اقتراح صور ومشاهد.</li>
+              <li>مساعدة في إنشاء فيديو قصير تسويقي.</li>
+              <li>إضافة ترجمات تلقائية.</li>
+              <li>تحسين الفيديو لمحركات البحث.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎮</div>
+            <div class="card-title">AI Game Builder (نسخة مبسطة)</div>
+            <div class="card-text">
+              AI يبني ألعاب صغيرة:
+            </div>
+            <ul class="feature-list">
+              <li>ألعاب JavaScript بسيطة.</li>
+              <li>Mini Games ترويجية للمتاجر.</li>
+              <li>تخصيص الشكل والمحتوى حسب المجال.</li>
+              <li>دعم التحكم باللمس والماوس.</li>
+              <li>إمكانيات مشاركة على وسائل التواصل.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🤖</div>
+            <div class="card-title">AI Admin Panel Builder</div>
+            <div class="card-text">
+              يكتب المستخدم:
+              <br>"أريد لوحة تحكم فيها مستخدمين + منتجات"
+            </div>
+            <ul class="feature-list">
+              <li>النظام يولّد CRUD كامل.</li>
+              <li>جداول، أزرار، Pagination.</li>
+              <li>APIs + Models + UI جاهزة.</li>
+              <li>دعم صلاحيات المستخدمين.</li>
+              <li>واجهة إدارية متعددة اللغات.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">💡</div>
+            <div class="card-title">AI Idea Generator</div>
+            <div class="card-text">
+              للمستخدم الذي لا يعرف ماذا يبني:
+            </div>
+            <ul class="feature-list">
+              <li>اقتراح أفكار مشاريع جاهزة.</li>
+              <li>تحليل بسيط للسوق.</li>
+              <li>صفحات هبوط جاهزة لكل فكرة مباشرة.</li>
+              <li>نماذج عمل تجارية مسبقة.</li>
+              <li>خطة تنفيذ أولية.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🧠</div>
+            <div class="card-title">AI Business Strategist</div>
+            <div class="card-text">
+              مستشار أعمال ذكي:
+            </div>
+            <ul class="feature-list">
+              <li>تحليل جدوى اقتصادية للمشروع.</li>
+              <li>اقتراح نماذج إيرادات بديلة.</li>
+              <li>تحديد المخاطر وتقديم حلول.</li>
+              <li>خطة مالية أولية.</li>
+              <li>نصائح لجذب المستثمرين.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔍</div>
+            <div class="card-title">AI SEO Optimizer</div>
+            <div class="card-text">
+              محسن محركات بحث ذكي:
+            </div>
+            <ul class="feature-list">
+              <li>تحسين العناوين والوصف تلقائياً.</li>
+              <li>تحليل الكلمات المفتاحية.</li>
+              <li>اقتراح محتوى محسن لمحركات البحث.</li>
+              <li>فحص سرعة الموقع وتحسينه.</li>
+              <li>توليد خريطة الموقع (Sitemap).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <div class="card-title">AI Security Guardian</div>
+            <div class="card-text">
+              حارس أمان ذكي:
+            </div>
+            <ul class="feature-list">
+              <li>فحص الثغرات الأمنية في الكود.</li>
+              <li>اقتراح إصلاحات تلقائية.</li>
+              <li>حماية ضد هجمات XSS وSQL Injection.</li>
+              <li>توليد سياسات خصوصية تلقائية.</li>
+              <li>التوافق مع معايير الأمان العالمية.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- التحديات والعيوب -->
+    <section id="risks">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">واقعية + وعي بالمخاطر</div>
+          <h2>التحديات والعيوب وكيف نواجهها</h2>
+          <p class="section-sub">
+            عرض التحديات بوضوح يعطي ثقة لأي مستثمر أو دكتور أو شريك، لأنه يوضح أن المشروع ليس حلم فقط،
+            بل رؤية واعية تعرف مشاكلها وخطتها لمعالجتها، مع تحديثات للتعامل مع التحديات الجديدة.
+          </p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-icon">⚠️</div>
+            <div class="card-title">أهم التحديات</div>
+            <ul class="feature-list">
+              <li>حجم الفكرة كبير على شخص واحد في البداية.</li>
+              <li>تكاليف نماذج الذكاء الاصطناعي عند زيادة المستخدمين.</li>
+              <li>مخاطر أمنية في الكود المولّد والمشاريع التي ينشئها المستخدمون.</li>
+              <li>وجود منافسين عالميين مثل Webflow وWix وShopify.</li>
+              <li>احتمال إساءة استخدام المنصة (صفحات احتيال / محتوى مخالف).</li>
+              <li>التحديات التقنية لدعم ميزات متقدمة مثل PWA وSecurity.</li>
+              <li>الحاجة لفرق متخصصة في مجالات متعددة (AI, Security, UX).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <div class="card-title">كيف نواجهها؟</div>
+            <ul class="feature-list">
+              <li>التركيز في البداية على MVP واحد (Landing Pages) وليس كل الأفكار مرة واحدة.</li>
+              <li>بناء نظام Limits لكل مستخدم + خطط مدفوعة تغطي تكاليف الـ AI.</li>
+              <li>فلترة القوالب والكود + سياسات استخدام واضحة + مراقبة آلية للمحتوى.</li>
+              <li>التميز عبر تجربة Game UX + AI Builder متعدد المنتجات للنطاق العربي.</li>
+              <li>إضافة نظام Report + حظر المشاريع المخالفة بشكل مباشر.</li>
+              <li>البدء بطبقة أمان أساسية وتطويرها تدريجياً مع النمو.</li>
+              <li>التعاون مع خبراء في المجالات المختلفة عند التوسع.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- أفكار ذكاء اصطناعي مبتكرة -->
+    <section id="ai-innovations">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">أفكار مبتكرة في الذكاء الاصطناعي</div>
+          <h2>مزايا ذكاء اصطناعي فريدة من نوعها</h2>
+          <p class="section-sub">
+            أفكار مبتكرة ومتطورة للذكاء الاصطناعي يمكن أن تميز المنصة في السوق التنافسي.
+          </p>
+        </div>
+        <div class="grid-2">
+          <div class="ai-idea-card">
+            <h4>AI Personalization Engine</h4>
+            <p>
+              يتعلم من سلوك المستخدم ويخصص تجربة البناء حسب اهتماماته،
+              مع اقتراحات ذكية بناءً على مشاريعه السابقة والمشاريع المشابهة الناجحة.
+            </p>
+          </div>
+          <div class="ai-idea-card">
+            <h4>AI Collaboration Mode</h4>
+            <p>
+              يسمح لعدة مستخدمين بالعمل على نفس المشروع مع دعم الذكاء الاصطناعي
+              لحل التعارضات وتحسين التعاون بين أعضاء الفريق تلقائيًا.
+            </p>
+          </div>
+          <div class="ai-idea-card">
+            <h4>AI Voice Command Builder</h4>
+            <p>
+              إمكانية بناء المشروع بالكامل باستخدام الأوامر الصوتية،
+              مع دعم لغات متعددة وفهم سياقي عميق للطلبات المعقدة.
+            </p>
+          </div>
+          <div class="ai-idea-card">
+            <h4>AI Predictive Analytics</h4>
+            <p>
+              يتنبأ بأداء المشروع قبل إطلاقه بناءً على تحليلات المشاريع المشابهة،
+              مع توصيات لتحسين الفرص الناجحة وتقليل المخاطر.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- مقارنة مع المنافسين -->
+    <section id="competitor-comparison">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">ميزة تنافسية واضحة</div>
+          <h2>لماذا SKY LOGIC الأفضل؟</h2>
+          <p class="section-sub">
+          مقارنة شاملة توضح المزايا التنافسية الفريدة لمنصتنا مقارنة بالمنصات التقليدية.
+          </p>
+        </div>
+        <div class="comparison-chart">
+          <div class="chart-item">
+            <span>تجربة المستخدم</span>
+            <div class="chart-bar">
+              <div class="chart-fill" style="width: 95%"></div>
+            </div>
+          </div>
+          <div class="chart-item">
+            <span>الذكاء الاصطناعي</span>
+            <div class="chart-bar">
+              <div class="chart-fill" style="width: 90%"></div>
+            </div>
+          </div>
+          <div class="chart-item">
+            <span>تنوع المخرجات</span>
+            <div class="chart-bar">
+              <div class="chart-fill" style="width: 85%"></div>
+            </div>
+          </div>
+          <div class="chart-item">
+            <span>التكلفة</span>
+            <div class="chart-bar">
+              <div class="chart-fill" style="width: 80%"></div>
+            </div>
+          </div>
+          <div class="chart-item">
+            <span>سرعة التنفيذ</span>
+            <div class="chart-bar">
+              <div class="chart-fill" style="width: 95%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- آراء العملاء -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tagline">آراء المستخدمين</div>
+          <h2>ماذا يقول مستخدمونا عن المنصة؟</h2>
+          <p class="section-sub">استمع إلى تجارب المستخدمين (أو أمثلة افتراضية الآن) مع المنصة</p>
+        </div>
+        <div class="testimonials">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "لقد وفرت عليّ المنصة أسابيع من العمل. في غضون ساعات قليلة، كان لدي موقع احترافي جاهز للعمل.
+              التجربة كانت أشبه باللعب أكثر من كونها عمل!"
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">أ</div>
+              <div class="author-info">
+                <h4>أحمد السيد</h4>
+                <p>صاحب متجر إلكتروني</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "كصاحب فكرة بدون خبرة تقنية، كانت SKY LOGIC هي الحل المثالي. الذكاء الاصطناعي فهم احتياجاتي وأنشأ لي
+              تطبيق ويب كامل في وقت قياسي، مع نموذج عمل تجاري كامل!"
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">س</div>
+              <div class="author-info">
+                <h4>سارة محمد</h4>
+                <p>رائدة أعمال</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "كمطور، أستخدم المنصة لإنشاء نماذج أولية بسرعة لعملائي. هذا يوفر لي الوقت والجهد للتركيز على
+              المشاريع الأكثر تعقيداً. أداة لا غنى عنها!"
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">م</div>
+              <div class="author-info">
+                <h4>مصطفى خالد</h4>
+                <p>مطور ويب مستقل</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تواصل -->
+    <section id="contact">
+      <div class="container">
+        <h2>التواصل بخصوص تنفيذ أو دعم هذا المشروع</h2>
+        <p class="section-sub">
+          هذا العرض يشرح فكرة مشروع <b>SKY LOGIC AI BUILDER</b> كاملة: النسخة الأولى، التقنيات،
+          أفكار الربح، إضافة تجربة اللعب، طبقة الذكاء الاصطناعي، الـ Marketplace، وخريطة الطريق والتحديات.
+          الهدف هو إيجاد جهة/شخص/شريك يؤمن بالفكرة ويريد تحويلها إلى منصة حقيقية.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-icon">🧑‍💻</div>
+            <div class="card-title">من يقف خلف الفكرة؟</div>
+            <div class="card-text">
+              صاحب الفكرة والتنفيذ الأولي:
+              <br /><br />
+              <b>مصطفى آدم – Founder of SKY LOGIC</b><br />
+              مهندس ومطور برمجيات مهتم بتطوير منصات تعتمد على الذكاء الاصطناعي
+              وتخدم أصحاب المشاريع في العالم العربي والعالم.
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon">📩</div>
+            <div class="card-title">معلومات التواصل</div>
+            <div class="card-text">
+              يمكن مناقشة تفاصيل التنفيذ، الجدول الزمني، والتعاون عبر:
+              <br /><br />
+              <b>واتساب:</b>
+              <a href="https://wa.me/9640000000000" target="_blank" class="btn btn-outline" style="display: inline-block; padding: 0.3rem 0.8rem; margin: 0.2rem;">اضغط هنا للتواصل المباشر</a><br />
+              <b>بريد إلكتروني:</b>
+              <span>skylogic.aibuilder@example.com</span><br />
+              <br />
+              يمكن تعديل بيانات التواصل لتكون حسب الواقع قبل عرض هذه الصفحة على أي جهة.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span>© <span id="year"></span> SKY LOGIC · عرض فكرة مشروع AI Builder</span>
+        <span>هذه الصفحة تم إعدادها لعرض الفكرة كاملة بشكل واضح وسهل الفهم لأي شخص.</span>
+      </div>
+    </div>
+  </footer>
+  <!-- زر العودة للأعلى -->
+  <button id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const navToggle = document.getElementById('navToggle');
+    const navMobile = document.getElementById('navMobile');
+    const mainHeader = document.getElementById('mainHeader');
+    const backToTop = document.getElementById('backToTop');
+    navToggle.addEventListener('click', () => {
+      navMobile.classList.toggle('open');
+    });
+    navMobile.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
+        navMobile.classList.remove('open');
+      }
+    });
+    // تأثير التمرير على الهيدر + زر العودة للأعلى
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        mainHeader.classList.add('scrolled');
+      } else {
+        mainHeader.classList.remove('scrolled');
+      }
+      if (window.scrollY > 400) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    // تأثير ظهور العناصر عند التمرير
+    document.addEventListener('DOMContentLoaded', function() {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+      };
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+      document.querySelectorAll('.feature-card, .card, .new-feature-card, .ai-idea-card, .integration-card, .ecosystem-card, .roadmap-card, .learning-stage').forEach(function(card) {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(card);
+      });
+      document.querySelectorAll('.timeline-item').forEach(function(item) {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(20px)';
+        item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(item);
+      });
+      // تفاعلية التجربة التفاعلية
+      const demoButtons = document.querySelectorAll('.demo-button');
+      const outputPreview = document.getElementById('outputPreview');
+      demoButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          demoButtons.forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          const type = this.getAttribute('data-type');
+          let content = '';
+          switch(type) {
+            case 'website':
+              content = `
+                <div style="text-align: center;">
+                  <i class="fas fa-globe" style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent);"></i>
+                  <h4 style="color: var(--accent); margin-bottom: 0.5rem;">موقع إلكتروني متكامل</h4>
+                  <p>سيقوم الذكاء الاصطناعي بإنشاء موقع كامل مع:</p>
+                  <ul style="text-align: right; margin-top: 0.5rem;">
+                    <li>صفحة رئيسية جذابة</li>
+                    <li>صفحة عن الشركة</li>
+                    <li>صفحة الخدمات</li>
+                    <li>صفحة الاتصال</li>
+                    <li>نموذج عمل تجاري متكامل</li>
+                  </ul>
+                </div>
+              `;
+              break;
+            case 'store':
+              content = `
+                <div style="text-align: center;">
+                  <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent);"></i>
+                  <h4 style="color: var(--accent); margin-bottom: 0.5rem;">متجر إلكتروني</h4>
+                  <p>سيقوم الذكاء الاصطناعي بإنشاء متجر كامل مع:</p>
+                  <ul style="text-align: right; margin-top: 0.5rem;">
+                    <li>عرض المنتجات</li>
+                    <li>سلة التسوق</li>
+                    <li>نظام الدفع</li>
+                    <li>لوحة تحكم لإدارة الطلبات</li>
+                    <li>خطة تسويق تلقائية</li>
+                  </ul>
+                </div>
+              `;
+              break;
+            case 'app':
+              content = `
+                <div style="text-align: center;">
+                  <i class="fas fa-mobile-alt" style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent);"></i>
+                  <h4 style="color: var(--accent); margin-bottom: 0.5rem;">تطبيق ويب تفاعلي</h4>
+                  <p>سيقوم الذكاء الاصطناعي بإنشاء تطبيق ويب مع:</p>
+                  <ul style="text-align: right; margin-top: 0.5rem;">
+                    <li>واجهة مستخدم تفاعلية</li>
+                    <li>قاعدة بيانات</li>
+                    <li>نظام تسجيل دخول</li>
+                    <li>واجهة إدارة المحتوى</li>
+                    <li>دعم PWA تلقائي</li>
+                  </ul>
+                </div>
+              `;
+              break;
+            case 'game':
+              content = `
+                <div style="text-align: center;">
+                  <i class="fas fa-gamepad" style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent);"></i>
+                  <h4 style="color: var(--accent); margin-bottom: 0.5rem;">لعبة تفاعلية</h4>
+                  <p>سيقوم الذكاء الاصطناعي بإنشاء لعبة مع:</p>
+                  <ul style="text-align: right; margin-top: 0.5rem;">
+                    <li>رسومات تفاعلية</li>
+                    <li>نظام النقاط والمستويات</li>
+                    <li>تحكم سلس</li>
+                    <li>تأثيرات بصرية</li>
+                    <li>إمكانية مشاركة النتائج</li>
+                  </ul>
+                </div>
+              `;
+              break;
+          }
+          outputPreview.innerHTML = content;
+          outputPreview.classList.add('active');
+        });
+      });
+      // تفعيل مخطط المقارنة
+      const chartItems = document.querySelectorAll('.chart-item');
+      chartItems.forEach((item, index) => {
+        setTimeout(() => {
+          item.style.opacity = '1';
+          item.style.transform = 'translateX(0)';
+        }, index * 200);
+      });
+      // تفعيل مراحل التعلم
+      const learningStages = document.querySelectorAll('.learning-stage');
+      learningStages.forEach((stage, index) => {
+        setTimeout(() => {
+          stage.style.opacity = '1';
+          stage.style.transform = 'translateY(0)';
+        }, index * 300);
+      });
+      // إنشاء عناصر متحركة إضافية
+      const particlesContainer = document.createElement('div');
+      particlesContainer.className = 'particles-container';
+      document.body.appendChild(particlesContainer);
+      for (let i = 0; i < 20; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.width = Math.random() * 10 + 5 + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 20 + 's';
+        particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+        particlesContainer.appendChild(particle);
+      }
+    });
+  </script>
+</body>
+</html>
